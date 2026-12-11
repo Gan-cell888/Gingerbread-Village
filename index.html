@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gingerbread Village — Guildmas</title>
+<meta name="description" content="A cozy, hand-coded gingerbread village: snow, candy, twinkling lights and a little catching game. Pure HTML/CSS/JS, works offline.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <h1>Gingerbread Village</h1>
+      <p class="tagline">A cozy Guildmas stop &mdash; snow, sweets &amp; a little game</p>
+    </div>
+    <div class="controls">
+      <button id="btn-sound" class="btn btn--ghost" aria-pressed="false" title="Toggle generated jingle-bell music">
+        <span class="btn__icon" id="sound-icon">&#128263;</span> <span id="sound-label">Sound: Off</span>
+      </button>
+      <button id="btn-game" class="btn btn--candy" title="Play the Candy Catch mini-game">
+        <span class="btn__icon">&#127918;</span> Play Candy Catch
+      </button>
+    </div>
+  </header>
+
+  <main class="stage-wrap" id="stage-wrap">
+
+    <div class="stage" id="stage">
+
+      <!-- 1 · Sky: gradient, stars, moon -->
+      <div class="layer layer--sky" id="layer-sky">
+        <div class="sky-glow"></div>
+        <div class="stars" id="stars" aria-hidden="true"></div>
+        <div class="moon" aria-hidden="true"><span class="moon__crater moon__crater--a"></span><span class="moon__crater moon__crater--b"></span><span class="moon__crater moon__crater--c"></span></div>
+      </div>
+
+      <!-- 2 · Rolling snowy hills -->
+      <div class="layer layer--hills" id="layer-hills" aria-hidden="true">
+        <svg class="hills" viewBox="0 0 1440 810" preserveAspectRatio="none">
+          <!-- distant pines -->
+          <g class="pine-row" fill="#b9cbe8">
+            <path d="M120 566 l16 -40 l16 40 z"/><path d="M158 572 l12 -30 l12 30 z"/>
+            <path d="M1256 556 l15 -38 l15 38 z"/><path d="M1290 562 l11 -28 l11 28 z"/>
+            <path d="M660 552 l13 -34 l13 34 z"/><path d="M692 558 l10 -26 l10 26 z"/>
+          </g>
+          <path d="M0 560 C 180 502 320 522 460 546 C 620 574 760 530 900 522 C 1060 513 1240 546 1440 524 L1440 810 L0 810 Z" fill="#cddcf2"/>
+          <path d="M0 622 C 200 586 380 612 560 630 C 760 650 980 602 1180 614 C 1300 622 1380 642 1440 632 L1440 810 L0 810 Z" fill="#e6eefc"/>
+          <path d="M0 694 C 260 662 520 702 780 694 C 1040 686 1260 708 1440 688 L1440 810 L0 810 Z" fill="#f8fbff"/>
+        </svg>
+      </div>
+
+      <!-- 3 · Chimney smoke (behind the village) -->
+      <canvas class="fx fx--back" id="fx-back" aria-hidden="true"></canvas>
+
+      <!-- 4 · Village: houses & props, built from the layout table -->
+      <div class="layer layer--village" id="layer-village"></div>
+
+      <!-- 5 · String lights -->
+      <div class="layer layer--lights" id="layer-lights" aria-hidden="true"></div>
+
+      <!-- 6 · Mini-game layer -->
+      <div class="layer layer--game" id="layer-game" hidden>
+        <div class="basket" id="basket" aria-hidden="true"></div>
+        <div class="fall-layer" id="fall-layer"></div>
+      </div>
+
+      <!-- 7 · Foreground snow drifts -->
+      <div class="layer layer--fore" id="layer-fore" aria-hidden="true"></div>
+
+      <!-- 8 · Snowfall (front) -->
+      <canvas class="fx fx--front" id="fx-front" aria-hidden="true"></canvas>
+
+    </div>
+
+    <!-- HUD (screen-space, stays crisp) -->
+    <section class="hud" id="hud" hidden aria-live="polite">
+      <div class="chip"><span class="chip__emoji">&#127852;</span> <span id="hud-score">0</span> / <span id="hud-goal">20</span> candies</div>
+      <div class="chip"><span class="chip__emoji">&#10084;&#65039;</span> <span id="hud-lives">3</span> lives</div>
+      <div class="chip chip--hint">Move: mouse / touch / <b>&larr; &rarr;</b> &nbsp;&middot;&nbsp; catch candy, dodge snowballs &nbsp;&middot;&nbsp; <b>Esc</b> to quit</div>
+    </section>
+
+    <!-- Overlay card (intro / win / lose) -->
+    <section class="overlay" id="overlay">
+      <div class="card" id="card">
+        <div class="card__candy" id="card-candy" aria-hidden="true">&#127852;</div>
+        <h2 class="card__title" id="card-title">Candy Catch</h2>
+        <p class="card__text" id="card-text">
+          Candies are tumbling out of the chimneys! Move the basket with your mouse,
+          finger or arrow keys and catch <b>20 candies</b>. Snowballs cost a life &mdash; you have 3.
+        </p>
+        <button class="btn btn--candy btn--big" id="card-btn">Start game</button>
+        <p class="card__foot" id="card-foot">Tip: the golden star is worth 2 points. Press <b>Space</b> to start.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="note">
+    Hand-coded with HTML, CSS &amp; JavaScript &mdash; every house, candy and snowflake is drawn in code.
+    No images, no CDNs, no external assets. Made for the Guildmas &ldquo;Gingerbread Village&rdquo; stop.
+  </footer>
+
+</div>
+
+<script src="js/core.js"></script>
+<script src="js/art.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
