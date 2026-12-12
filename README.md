@@ -8,6 +8,24 @@
 
 ---
 
+## English Summary
+
+A self-contained interactive holiday page — a gingerbread village on a snowy night:
+6 hand-drawn gingerbread houses, candy decorations, falling snow and chimney smoke,
+plus a mini-game **"Candy Catch"**. Pure HTML / CSS / JavaScript — zero dependencies,
+zero assets, zero build step: double-click `index.html` and it runs offline.
+
+**Quick start** — open `index.html` in any modern browser (Chrome / Edge / Firefox / Safari).
+Optional deep links: `index.html#scene` (village view only, great for screenshots) and
+`index.html#play` (jump straight into the game).
+
+**How to play** — press **Space** (or *Play Candy Catch*) to start. Move the basket with the
+mouse, touch drag, or **← → / A D** keys. Catch **20 candies** to win (golden stars = 2 points);
+a snowball costs one of your **3 lives**. **Esc** returns to the village; **Space** restarts
+after a win/loss. Sound is off by default — toggle it in the top-right corner.
+
+---
+
 ## 如何运行
 
 直接用浏览器打开 `index.html`（双击即可，Chrome / Edge / Firefox / Safari 均可）。
