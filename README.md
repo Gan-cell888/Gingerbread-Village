@@ -111,6 +111,11 @@ gingerbread-village/
 
 全部文件合计约 **86 KB**，远低于 1 MB 目标 —— 因为没有任何图片、字体或第三方库。
 
+## License
+
+Released under the [MIT License](LICENSE) — feel free to reuse the code and the SVG art.
+（开源许可：MIT，代码与 SVG 美术均可自由复用，保留版权声明即可。）
+
 ---
 
 Made for the Guildmas “Gingerbread Village” stop. 🎄
